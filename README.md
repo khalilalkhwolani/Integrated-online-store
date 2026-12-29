@@ -1,60 +1,37 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel storefront prototype
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Explore how a shop built with Laravel 12 and Blade connects a product listing to product details, cart and checkout pages. A second set of views covers product and user administration.
 
-## About Laravel
+The [shop controller](app/Http/Controllers/ShopController.php) supplies example products. Use the project to study the page flow. The checkout page alone does not demonstrate order processing or payment capture.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Browse the project
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Route | What opens |
+| --- | --- |
+| `/` or `/shops` | Storefront with sample product cards |
+| `/shops/shop` and `/shops/detail` | Catalog and product detail templates |
+| `/shops/cart` and `/shops/checkout` | Cart and checkout views |
+| `/admin` and `/admin/add_product` | Administration and product entry screens |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Follow the [route definitions](routes/web.php) to the [product controller](app/Http/Controllers/ProductController.php) and [Blade views](resources/views).
 
-## Learning Laravel
+## Local preview
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Use PHP 8.2 or later, Composer, Node.js and npm. In a new checkout, run the following from the project root. On Windows PowerShell use `Copy-Item .env.example .env` for the copy step.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+npm install
+npm run build
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+For a file-backed development preview, set `SESSION_DRIVER=file` and `CACHE_STORE=file` in the local `.env`. Then run `php artisan serve` and open [the storefront](http://127.0.0.1:8000/shops).
 
-## Laravel Sponsors
+## Database setup caveat
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development/)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Two migrations create the same `products` table, one dated [May 8](database/migrations/2025_05_08_180246_create_products_table.php) and one dated [May 10](database/migrations/2025_05_10_195216_create_products_table.php). A fresh migration can stop at the second definition. Review the intended schema in an isolated database before testing writes. Keep this prototype local and use sample data.
 
 ## License
 
